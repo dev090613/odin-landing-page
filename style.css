@@ -49,17 +49,241 @@ table {
 
 /* MY */
 .header, .main, .footer {
-  border: solid 1px red;
+  /* border: solid 1px red; */
 }
 
+:root {
+  --dark-bg: #1F2937;
+  --logo-font-size: 24px;
+  --logo-color: #F9FAF8;
+  --logo-font-weight: 700;
+  --hero-main-font-size: 48px;
+  --hero-main-color: #F9FAF8;
+  --hero-main-weight: 900;
+  --hero-sub-font-size: 18px;
+  --hero-sub-color: #E5EFEB;
+  --btn-bg: #3882F6;
+  --info-font-size: 36px;
+  --info-color: #1F2937;
+  --info-weight: 900;
+  --quote-bg: #E5E7EB;
+  --quote-font-size: 36px;
+  --quote-color: #1F2937;
+  --quote-weight: 300;
+  --quote-font-style: italic;
+}
+
+/* layer 1 */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  /* max-width: 685px; */
+  margin: 0 auto;
+  /* font */
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 350;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.main {flex: 1}
+
+/* footer */
 .footer {
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--dark-bg);
+  color: var(--hero-sub-color);
+  padding: 12px 0;
+  font-size: 24px;
 }
 
 .github-logo {
   width: 32px;
-  margin-left: 12px;
+  margin-left: 8px;
+  background-color: transparent;
+  filter: invert(100%);
+  transition:
+    transform 0.1s ease-in-out;
+  animation: blink;
 }
 
+.github-logo:hover {
+  transform:
+    scale(1.3)
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 400px;
+  background-color: var(--dark-bg);
+  color: var(--hero-main-color);
+  font-size: var(--hero-sub-font-size);
+}
+
+.header-logo {
+  font-size: var(--logo-font-size);
+  color: var(--logo-color);
+  font-weight: var(--logo-font-weight);
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  font-size: var(--hero-sub-font-size);
+  color: var(--hero-sub-color);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--dark-bg);
+  padding: 128px 400px;
+  color: var(--hero-main-weight);
+  gap: 24px;
+}
+
+.hero-text {
+  margin-right: 40px;
+}
+
+.maintext {
+  color: var(--hero-main-color);
+  font-size: var(--hero-main-font-size);
+  font-weight: var(--hero-main-weight);
+}
+
+.hero-text > .maintext {
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.hero-text > .subtext {
+  margin-right: 24px;
+  margin-bottom: 12px;
+}
+
+.subtext {
+  color: var(--hero-sub-color);
+  font-size: var(--hero-sub-font-size);
+  line-height: 1.3;
+  padding: 8px 0;
+}
+
+.info-container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 32px 400px;
+
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 64px;
+}
+
+.card {
+  width: 200px;
+}
+
+.info-container > .info-title {
+  font-size: var(--info-font-size);
+  color: var(--info-color);
+  font-weight: var(--info-weight);
+  padding: 64px 64px;
+}
+
+.card > .subtext {
+  color: var(--info-color);
+}
+
+.quote-box {
+  background-color: var(--quote-bg);
+  padding: 150px 500px;
+}
+
+.quote {
+  font-size: var(--info-font-size);
+  font-style: italic;
+  color: var(--quote-color);
+  font-weight: var(--quote-weight);
+  letter-spacing: 1.2px;
+  line-height: 1.2;
+}
+
+.author {
+  text-align: right;
+  font-size: var(--logo-font-size);
+  font-weight: var(--logo-font-weight);
+}
+
+.sign-up-btn {
+  background-color: var(--btn-bg);
+  border-radius: 12px;
+  padding: 8px 24px;
+  color: var(--hero-main-color);
+  font-weight: var(--logo-font-weight);
+  font-size: var(--hero-sub-font-size);
+}
+
+.sign-up-section {
+  padding: 100px 400px;
+}
+
+.call-to-action-container {
+  padding: 50px 100px;
+  border-radius: 8px;
+}
+
+.call-to-action-container {
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--btn-bg);
+  color: var(--hero-sub-color);
+  font-size: var(--hero-sub-font-size);
+}
+
+.call-to-action-container > .sign-up-btn {
+  display: block;
+  border: 2px solid var(--hero-main-color);
+  padding: 6px 36px;
+}
+
+.cta-title {
+  font-size: var(--logo-font-size);
+  font-weight: var(--logo-font-weight);
+  color: var(--logo-color);
+  margin-bottom: 12px;
+}
+
+@keyframes blink {
+  0% {opacity: 0;}
+  50% {opacity: 1;}
+  100% {opacity: 0;}
+}
+
+.github-logo{
+  animation: blink 1.2s infinite;
+}
